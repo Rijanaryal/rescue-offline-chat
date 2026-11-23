@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RescueLink — Offline Team Hub</title><link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><span class="logo">RL</span><div><b>RESCUE LINK</b><small>OFFLINE TEAM HUB</small></div></div>
+<div class="status"><span class="dot"></span><span id="connection">LOCAL HUB</span></div></header>
+<section id="join" class="join-wrap"><div class="join-card"><div class="eyebrow">COMMUNICATION • LOCAL NETWORK</div><h1>Stay connected.<br><em>Even offline.</em></h1>
+<p>Join your team's local hub. No internet required—just the same Wi-Fi network.</p>
+<label>Callsign</label><input id="callsign" maxlength="24" placeholder="e.g. TEAM ALPHA">
+<label>Team code</label><input id="teamcode" type="password" placeholder="Hub team code">
+<label>Optional location / zone</label><input id="location" maxlength="100" placeholder="e.g. Sector 2">
+<button id="joinBtn" class="primary">JOIN LOCAL HUB →</button><p class="hint">Demo code: <strong>2468</strong> (change in configuration)</p></div></section>
+<section id="main" class="main hidden">
+<aside class="sidebar"><div class="side-title">CHANNELS</div><button class="channel active" data-channel="general"># General <span id="unread"></span></button>
+<div class="side-title">TEAM STATUS</div><div id="members" class="members"></div>
+<div class="side-title">SENSOR FEED</div><div id="sensorFeed" class="sensor-feed">Waiting for sensors…</div>
+<div class="side-footer"><button id="exportBtn" class="ghost">Export hub data</button><label class="ghost import-label">Import hub data<input id="importFile" type="file" accept="application/json" hidden></label><button id="leaveBtn" class="ghost">Leave session</button></div></aside>
+<main class="chat"><div class="chat-head"><div><h2># general</h2><p>Local team communication</p></div><span class="local-pill">● LOCAL</span></div>
+<div id="sosBanner" class="sos-banner hidden">SOS ALERT — CHECK THE CHAT IMMEDIATELY</div>
+<div id="messages" class="messages"></div>
+<div class="compose"><div class="quick"><button id="sosBtn" class="sos">SOS / EMERGENCY</button><button id="locBtn" class="ghost">Share location</button></div>
+<div class="write"><input id="message" maxlength="1000" placeholder="Message the team…" autocomplete="off"><button id="sendBtn" class="primary send">SEND ↗</button></div><small id="queueInfo">Messages queue if hub is temporarily unreachable.</small></div></main>
+</section>
+</div><script src="/web/app.js"></script></body></html>
